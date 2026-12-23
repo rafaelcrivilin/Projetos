@@ -1,0 +1,47 @@
+from random import randint
+
+nome = input("Digite seu nome: ")
+print(f"Olá {nome}, seja bem-vindo(a) ao jogo de adivinhação!")
+
+# O menor número é fixo: 1
+numero_minimo = 1
+
+while True:
+    try:
+        print("O menor número é 1.")
+        numero_maximo = int(input("Qual será o maior número? "))
+    except ValueError:
+        print("Digite um número inteiro.")
+        continue
+
+    if numero_maximo < numero_minimo:
+        print("O maior número precisa ser pelo menos 1.")
+    else:
+        break
+
+numero_secreto = randint(numero_minimo, numero_maximo)
+tentativas = 0
+
+while True:
+    try:
+        palpite = int(input(
+            f"Digite um número entre {numero_minimo} e {numero_maximo}: "
+        ))
+    except ValueError:
+        print("Digite um número inteiro.")
+        continue
+
+    if palpite < numero_minimo or palpite > numero_maximo:
+        print(f"O palpite precisa estar entre {numero_minimo} e {numero_maximo}.")
+        continue
+
+    tentativas += 1
+
+    if palpite < numero_secreto:
+        print("O número secreto é maior. Tente novamente.")
+    elif palpite > numero_secreto:
+        print("O número secreto é menor. Tente novamente.")
+    else:
+        print(f"Parabéns, {nome}! Você acertou o número {numero_secreto}.")
+        print(f"Você usou {tentativas} tentativas.")
+        break

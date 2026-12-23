@@ -1,0 +1,13 @@
+Celsius = float(input("Digite a Temperatura em Celsius: "))
+ConvertCF = round((Celsius * 1.8) + 32)
+
+if Celsius == 32:
+    print(f"{Celsius}ºC equivale(m) a, aproximadamente {ConvertCF}ºF")
+    
+
+
+
+Farhenheint = float(input("Digite a Temperatura em Farhenheint: "))
+ConvertFC = round((Farhenheint - 32) / 1.8)
+
+print(f"{Farhenheint}ºC equivale(m) a, aproximadamente {ConvertFC}ºF")
